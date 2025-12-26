@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAT 2024 Mock Interface</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Top Header */
+        header {
+            background-color: #f8f9fa;
+            border-bottom: 2px solid #ddd;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .exam-title { font-weight: bold; font-size: 1.2rem; }
+        .timer { background: #333; color: white; padding: 5px 15px; border-radius: 4px; }
+
+        /* Section Tabs */
+        .section-nav {
+            background: #007bff;
+            display: flex;
+            padding: 0 20px;
+        }
+
+        .section-nav button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .section-nav button.active {
+            background: #fff;
+            color: #007bff;
+        }
+
+        /* Main Content Grid */
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Question & Passage Area */
+        .content-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Split for Passage and Question */
+            border-right: 1px solid #ccc;
+            overflow: hidden;
+        }
+
+        .passage-box, .question-box {
+            padding: 20px;
+            overflow-y: auto;
+            background: white;
+        }
+
+        .passage-box { border-right: 1px solid #eee; line-height: 1.6; }
+
+        /* Sidebar / Palette */
+        .sidebar {
+            background: #fff;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid #ccc;
+        }
+
+        .profile-section {
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            margin-top: 15px;
+        }
+
+        .q-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ccc;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        /* Question Status Colors */
+        .answered { background: #2d8c2d; color: white; border-radius: 0 0 15px 15px; }
+        .not-answered { background: #e02020; color: white; border-radius: 15px 15px 0 0; }
+        .marked { background: #7a4ab5; color: white; border-radius: 50%; }
+
+        /* Footer Buttons */
+        footer {
+            background: #fff;
+            border-top: 2px solid #ddd;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn {
+            padding: 8px 18px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .btn-blue { background: #0056b3; color: white; border: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="exam-title">CAT 2024 Mock Exam</div>
+    <div class="timer">Time Left : 38:42</div>
+</header>
+
+<div class="section-nav">
+    <button class="active">VARC</button>
+    <button>DILR</button>
+    <button>QA</button>
+</div>
+
+<div class="main-container">
+    <div class="content-area">
+        <div class="passage-box">
+            <h3>Passage</h3>
+            <p>We cannot travel outside our neighbourhood without passports. We must wear the same plain clothes. We must exchange our houses every ten years. We cannot avoid labour. We all go to bed at the same time... Utopia appears to rely upon relentless transparency, the repression of variety, and the curtailment of privacy.</p>
+            <p>Such a conclusion might be fortified by examining selectively the tradition which follows More on these points...</p>
+        </div>
+
+        <div class="question-box">
+            <h4>Question No. 1</h4>
+            <p>Which sequence of words below best captures the narrative of the passage?</p>
+            <form>
+                <p><input type="radio" name="q1"> Utopia — Security — Dystopia — Coercion</p>
+                <p><input type="radio" name="q1"> Relentless transparency — Homogeneity — Utopia</p>
+                <p><input type="radio" name="q1"> Curtailment of privacy — Dystopia — Intentional community</p>
+                <p><input type="radio" name="q1"> Utopia — Security — Homogeneity — Intentional community</p>
+            </form>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="profile-section">
+            <img src="https://via.placeholder.com/60" style="border-radius: 4px;" alt="Profile">
+            <p><strong>Candidate Name</strong></p>
+        </div>
+        <div class="palette-grid">
+            <div class="q-btn answered">1</div>
+            <div class="q-btn not-answered">2</div>
+            <div class="q-btn">3</div>
+            <div class="q-btn marked">4</div>
+            <div class="q-btn">5</div>
+            <div class="q-btn">6</div>
+            <div class="q-btn">7</div>
+            <div class="q-btn">8</div>
+            <div class="q-btn">9</div>
+            <div class="q-btn">10</div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div>
+        <button class="btn">Mark for Review & Next</button>
+        <button class="btn">Clear Response</button>
+    </div>
+    <div>
+        <button class="btn">Previous</button>
+        <button class="btn btn-blue">Save & Next</button>
+    </div>
+</footer>
+
+</body>
+</html>
